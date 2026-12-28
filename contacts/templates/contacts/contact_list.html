@@ -1,0 +1,226 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}
+    Trusted Contacts | Sachet
+{% endblock %}
+
+{% block page_heading %}
+    Trusted Contacts
+{% endblock %}
+
+{% block content %}
+
+<section class="contacts-page">
+
+    <!-- Page Header -->
+
+    <div class="contacts-header">
+
+        <div>
+            <span class="contacts-eyebrow">
+                YOUR SAFETY NETWORK
+            </span>
+
+            <h1>Trusted Contacts</h1>
+
+            <p>
+                Manage the people you trust during an emergency.
+            </p>
+        </div>
+
+        <a href="{% url 'contacts:contact_create' %}"
+           class="add-contact-button">
+            + Add Trusted Contact
+        </a>
+
+    </div>
+
+
+    <!-- Success Messages -->
+
+    {% if messages %}
+
+        <ul class="messages">
+
+            {% for message in messages %}
+
+                <li class="{{ message.tags }}">
+                    {{ message }}
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% endif %}
+
+
+    <!-- Contact Statistics -->
+
+    <div class="contacts-summary">
+
+        <div class="contacts-stat">
+
+            <span>Total Trusted Contacts</span>
+
+            <strong>{{ contacts|length }}</strong>
+
+            <p>Your personal safety network</p>
+
+        </div>
+
+        <div class="contacts-stat">
+
+            <span>Emergency Notifications</span>
+
+            <strong class="pending-text">
+                Coming Soon
+            </strong>
+
+            <p>SOS notification system is under development.</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Contact Cards -->
+
+    <div class="contacts-section-heading">
+
+        <h2>Your Contacts</h2>
+
+        <p>Keep your emergency contact information updated.</p>
+
+    </div>
+
+
+    <div class="contacts-grid">
+
+        {% for contact in contacts %}
+
+            <article class="trusted-contact-card">
+
+                <!-- Contact Identity -->
+
+                <div class="contact-card-header">
+
+                    <div class="contact-avatar">
+
+                        {{ contact.name|first|upper }}
+
+                    </div>
+
+                    <div class="contact-identity">
+
+                        <h3>{{ contact.name }}</h3>
+
+                        <p>{{ contact.relationship|title }}</p>
+
+                    </div>
+
+                    {% if contact.is_primary %}
+
+                        <span class="primary-badge">
+                            Primary
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Contact Information -->
+
+                <div class="contact-details">
+
+                    <div class="contact-detail">
+
+                        <span>Phone Number</span>
+
+                        <strong>
+                            {{ contact.phone_number }}
+                        </strong>
+
+                    </div>
+
+                    <div class="contact-detail">
+
+                        <span>Email Address</span>
+
+                        <strong>
+                            {{ contact.email|default:"Not provided" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Contact Actions -->
+
+                <div class="contact-card-actions">
+
+                    <a href="{% url 'contacts:contact_update' contact.pk %}"
+                       class="contact-edit-button">
+
+                        Edit Contact
+
+                    </a>
+
+                    <a href="{% url 'contacts:contact_delete' contact.pk %}"
+                       class="contact-delete-button">
+
+                        Delete
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="contacts-empty">
+
+                <div class="empty-contact-icon">+</div>
+
+                <h2>No trusted contacts yet</h2>
+
+                <p>
+                    Add someone you trust to start building
+                    your personal safety network.
+                </p>
+
+                <a href="{% url 'contacts:contact_create' %}"
+                   class="add-contact-button">
+
+                    Add Your First Contact
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Safety Information -->
+
+    <div class="contacts-safety-note">
+
+        <h3>Your safety matters</h3>
+
+        <p>
+            Choose people you trust and make sure their
+            contact information is accurate. Emergency
+            notifications will become available when
+            the SOS feature is implemented.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

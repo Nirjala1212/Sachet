@@ -1,0 +1,313 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sachet | Your Safety Companion{% endblock %}
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/home.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =====================================
+     HOMEPAGE HERO SECTION
+===================================== -->
+
+<section class="hero-section"
+         style="--hero-image: url('{% static 'images/home.png' %}');">
+
+    <div class="hero-inner container">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                PERSONAL SAFETY REIMAGINED
+            </span>
+
+            <h1>
+                Your world.<br>
+                Your freedom.<br>
+                <span>Your safety.</span>
+            </h1>
+
+            <p class="hero-description">
+                A smarter way to stay connected.
+                Sachet is designed to support personal safety,
+                independence and peace of mind for everyone.
+            </p>
+
+            <div class="hero-actions">
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'dashboard' %}"
+                       class="btn btn-primary">
+                        Open Dashboard &rarr;
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'register' %}"
+                       class="btn btn-primary">
+                        Get Started &rarr;
+                    </a>
+
+                    <a href="{% url 'login' %}"
+                       class="btn btn-secondary">
+                        Sign In
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <p class="hero-note">
+                Designed for freedom. Built for safety.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SAFETY FEATURES
+===================================== -->
+
+<section class="features-section container" id="features">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">
+            PERSONAL SAFETY TOOLS
+        </span>
+
+        <h2>Safety at your fingertips.</h2>
+
+        <p>
+            Technology designed around your everyday safety.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <!-- Emergency SOS -->
+
+        <article class="feature-card">
+
+            <div class="feature-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 9v4"/>
+                    <path d="M12 17h.01"/>
+
+                    <path d="M10.3 3.9 2.6 17.2A2 2 0 0 0
+                             4.3 20h15.4a2 2 0 0 0
+                             1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Emergency SOS</h3>
+
+            <p>
+                Alert your trusted contacts when
+                you need emergency assistance.
+            </p>
+
+            <span class="feature-label">
+                In development
+            </span>
+
+        </article>
+
+
+        <!-- Live Location -->
+
+        <article class="feature-card">
+
+            <div class="feature-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+
+                    <circle cx="12" cy="10" r="3"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Live Location</h3>
+
+            <p>
+                Share your location securely
+                with the people you trust.
+            </p>
+
+            <span class="feature-label">
+                In development
+            </span>
+
+        </article>
+
+
+        <!-- Trusted Contacts -->
+
+        <article class="feature-card">
+
+            <div class="feature-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="9" cy="8" r="3"/>
+
+                    <path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+
+                    <path d="M16 5a3 3 0 0 1 0 6"/>
+
+                    <path d="M17 14a5 5 0 0 1 4 5v1"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Trusted Contacts</h3>
+
+            <p>
+                Build and manage your own
+                personal safety network.
+            </p>
+
+            <span class="feature-label">
+                In development
+            </span>
+
+        </article>
+
+
+        <!-- Incident Reporting -->
+
+        <article class="feature-card">
+
+            <div class="feature-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="5" y="3"
+                          width="14" height="18"
+                          rx="2"/>
+
+                    <path d="M9 8h6"/>
+                    <path d="M9 12h6"/>
+                    <path d="M9 16h4"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Incident Reporting</h3>
+
+            <p>
+                Record and manage information
+                about safety-related incidents.
+            </p>
+
+            <span class="feature-label">
+                In development
+            </span>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="about-section container" id="about">
+
+    <div class="about-content">
+
+        <span class="eyebrow">
+            OUR PURPOSE
+        </span>
+
+        <h2>
+            Freedom should never come
+            at the cost of safety.
+        </h2>
+
+        <p>
+            Sachet is an initiative focused on personal
+            safety, awareness and independence through
+            technology. Our mission is to help everyone
+            stay connected, informed and better prepared.
+        </p>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'dashboard' %}"
+               class="btn btn-primary">
+                Open Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'register' %}"
+               class="btn btn-primary">
+                Join Sachet
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="about-word">
+
+        सचेत
+
+        <span>
+            Awareness. Confidence. Independence.
+        </span>
+
+    </div>
+
+</section>
+
+{% endblock %}

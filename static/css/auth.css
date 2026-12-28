@@ -1,0 +1,448 @@
+/* =====================================
+   SACHET LOGIN PAGE
+===================================== */
+
+.login-section {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 249, 252, 0.65),
+            rgba(255, 249, 252, 0.65)
+        ),
+        var(--auth-image, none);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #f0dce7;
+    border-radius: 24px;
+
+    box-shadow: 0 15px 50px rgba(219, 39, 119, 0.12);
+}
+
+.login-logo {
+    width: 180px;
+    height: auto;
+    margin: 0 auto 25px;
+}
+
+.login-card h1 {
+    font-size: 32px;
+    text-align: center;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.login-description {
+    text-align: center;
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.login-field {
+    margin-bottom: 22px;
+}
+
+.login-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.login-field input {
+    width: 100%;
+    height: 48px;
+    padding: 12px 15px;
+
+    border: 1px solid #e4dce2;
+    border-radius: 10px;
+
+    background-color: #fff9fc;
+    font-size: 15px;
+}
+
+.login-field input:focus {
+    border-color: var(--primary);
+    outline: 2px solid #fce7f3;
+}
+
+.login-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+}
+
+.login-switch {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 25px;
+    color: var(--text);
+}
+
+.login-switch a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.login-card .errorlist {
+    list-style: none;
+    color: #b91c1c;
+    background: #fef2f2;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .login-card h1 {
+        font-size: 28px;
+    }
+
+}
+/* =========================================
+   SACHET REGISTRATION PAGE
+========================================= */
+
+.register-section {
+    min-height: 85vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 55px 20px;
+
+    background-color: #fff5fa;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(255, 249, 252, 0.80),
+            rgba(255, 249, 252, 0.55)
+        ),
+        var(--register-image, none);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================
+   REGISTRATION CARD
+========================================= */
+
+.register-card {
+    width: 100%;
+    max-width: 740px;
+
+    padding: 40px 48px;
+
+    background-color: rgba(255, 255, 255, 0.95);
+
+    border: 1px solid #f0dce7;
+    border-radius: 28px;
+
+    box-shadow:
+        0 15px 60px rgba(126, 34, 206, 0.08);
+
+    backdrop-filter: blur(15px);
+}
+
+
+/* Logo */
+
+.register-logo {
+    width: 175px;
+    height: auto;
+
+    margin: 0 auto 22px;
+}
+
+
+/* =========================================
+   REGISTRATION HEADING
+========================================= */
+
+.register-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-badge {
+    display: inline-block;
+
+    color: var(--primary);
+    background-color: var(--primary-light);
+
+    padding: 6px 15px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+}
+
+.register-heading h1 {
+    color: #18181b;
+
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 750;
+
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+
+    margin-bottom: 12px;
+}
+
+.register-heading p {
+    color: #71717a;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   TWO-COLUMN FORM LAYOUT
+========================================= */
+
+.register-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.register-full {
+    grid-column: 1 / -1;
+}
+
+.register-field {
+    min-width: 0;
+}
+
+
+/* Field Labels */
+
+.register-field label {
+    display: block;
+
+    color: #3f3f46;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+
+/* Input Fields */
+
+.register-field input {
+    display: block;
+
+    width: 100%;
+    height: 48px;
+
+    padding: 12px 14px;
+
+    background-color: #fdfafd;
+    color: #27272a;
+
+    border: 1px solid #e7dfe8;
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.register-field input:hover {
+    border-color: #d8b4d8;
+}
+
+.register-field input:focus {
+    outline: none;
+
+    background-color: #ffffff;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(219, 39, 119, 0.10);
+}
+
+
+/* =========================================
+   PASSWORD VISIBILITY
+========================================= */
+
+.register-password {
+    position: relative;
+}
+
+.register-password input {
+    padding-right: 65px;
+}
+
+.register-toggle {
+    position: absolute;
+
+    right: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--primary);
+
+    background: transparent;
+    border: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.register-toggle:hover {
+    color: var(--primary-hover);
+}
+
+.register-hint {
+    color: #71717a;
+
+    font-size: 12px;
+
+    margin: 15px 0 20px;
+}
+
+
+/* =========================================
+   REGISTER BUTTON
+========================================= */
+
+.register-submit {
+    width: 100%;
+    min-height: 52px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 6px 20px rgba(219, 39, 119, 0.12);
+}
+
+
+/* =========================================
+   REGISTRATION FOOTER
+========================================= */
+
+.register-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid #f0e7ee;
+
+    text-align: center;
+
+    color: #71717a;
+    font-size: 14px;
+}
+
+.register-footer a {
+    color: var(--primary);
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.register-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   VALIDATION ERRORS
+========================================= */
+
+.register-form .errorlist {
+    list-style: none;
+
+    color: #b91c1c;
+    background-color: #fff1f2;
+
+    border-radius: 6px;
+
+    padding: 9px 12px;
+    margin-top: 8px;
+
+    font-size: 12px;
+}
+
+.register-field input[aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .register-section {
+        padding: 30px 15px;
+    }
+
+    .register-card {
+        padding: 28px 22px;
+        border-radius: 20px;
+    }
+
+    .register-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .register-heading h1 {
+        font-size: 28px;
+    }
+
+    .register-logo {
+        width: 145px;
+    }
+
+    .register-section {
+        background-position: 70% center;
+    }
+
+}

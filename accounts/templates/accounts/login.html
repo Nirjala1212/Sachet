@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign In | Sachet{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="login-section"
+         style="--auth-image: url('{% static 'images/hero.png' %}');">
+
+    <div class="login-card">
+
+        <img src="{% static 'images/logo.png' %}"
+             alt="Sachet"
+             class="login-logo">
+
+        <h1>Welcome back.</h1>
+
+        <p class="login-description">
+            Sign in to your personal safety account.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <input type="hidden"
+                   name="next"
+                   value="{{ request.GET.next|default:'' }}">
+
+            <div class="login-field">
+
+                <label for="{{ form.username.id_for_label }}">
+                    Username
+                </label>
+
+                {{ form.username }}
+                {{ form.username.errors }}
+
+            </div>
+
+            <div class="login-field">
+
+                <label for="{{ form.password.id_for_label }}">
+                    Password
+                </label>
+
+                {{ form.password }}
+                {{ form.password.errors }}
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary login-button">
+                Sign In
+            </button>
+
+        </form>
+
+        <p class="login-switch">
+            Don't have an account?
+
+            <a href="{% url 'register' %}">
+                Create an account
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,253 @@
+{% extends "dashboard_base.html" %}
+{% load static %}
+
+{% block title %}
+    Nearby Help | Sachet
+{% endblock %}
+
+{% block page_heading %}
+    Nearby Help
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'css/nearby.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<section class="nearby-page">
+
+    <!-- Page Heading -->
+
+    <div class="nearby-heading">
+
+        <h1>Find Nearby Help</h1>
+
+        <p>
+            Locate hospitals, police stations and
+            emergency services near your location.
+        </p>
+
+    </div>
+
+
+    <!-- Automatic Location Detection -->
+
+    <div class="location-panel">
+
+        <div>
+
+            <h3>Your Current Location</h3>
+
+            <p id="locationStatus" role="status">
+                Location has not been detected.
+            </p>
+
+        </div>
+
+        <button type="button"
+                id="detectLocation"
+                class="location-button">
+
+            Use My Location
+
+        </button>
+
+    </div>
+
+
+    <!-- Emergency Services Search -->
+
+    <div class="nearby-search-panel">
+
+        <form id="nearbySearchForm"
+              method="POST"
+              action="{% url 'nearby:search_services' %}">
+
+            {% csrf_token %}
+
+            <div class="nearby-search">
+
+                <input type="search"
+                       id="serviceSearch"
+                       aria-label="Search emergency services"
+                       placeholder="Search hospitals, police stations...">
+
+                <button type="submit"
+                        class="search-button">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- Category Filters -->
+
+        <div class="service-filters">
+
+            <button type="button"
+                    class="filter-button active"
+                    data-category="all">
+
+                All Services
+
+            </button>
+
+            <button type="button"
+                    class="filter-button"
+                    data-category="hospital">
+
+                Hospitals
+
+            </button>
+
+            <button type="button"
+                    class="filter-button"
+                    data-category="police">
+
+                Police Stations
+
+            </button>
+
+            <button type="button"
+                    class="filter-button"
+                    data-category="pharmacy">
+
+                Pharmacies
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Manual Location Search -->
+
+    <div class="maps-fallback">
+
+        <h3>Search by Location</h3>
+
+        <p>
+            If your detected location is incorrect,
+            enter your actual city or area below.
+            Results will open in Google Maps.
+        </p>
+
+        <label for="manualLocation">
+            City or Area
+        </label>
+
+        <input type="text"
+               id="manualLocation"
+               placeholder="e.g. Itahari, Sunsari, Nepal"
+               maxlength="150">
+
+        <div class="maps-buttons">
+
+            <button type="button"
+                    id="findHospitals"
+                    class="hospital-map-button">
+
+                Find Nearby Hospitals
+
+            </button>
+
+            <button type="button"
+                    id="findPolice"
+                    class="police-map-button">
+
+                Find Nearby Police Stations
+
+            </button>
+
+        </div>
+
+        <p id="manualLocationStatus"
+           role="status">
+        </p>
+
+    </div>
+
+
+    <!-- Search Results -->
+
+    <div class="results-heading">
+
+        <h2>Nearby Emergency Services</h2>
+
+        <p id="resultCount" role="status">
+            No search performed yet.
+        </p>
+
+    </div>
+
+
+    <div id="nearbyResults"
+         class="nearby-results">
+
+        <div class="nearby-empty">
+
+            <div class="empty-location-icon"
+                 aria-hidden="true">
+
+                &#128205;
+
+            </div>
+
+            <h3>Find assistance near you</h3>
+
+            <p>
+                Enable your location and search
+                for an emergency service.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Safety Information -->
+
+    <div class="nearby-safety-note">
+
+        <h3>Important Safety Information</h3>
+
+        <p>
+            When you perform a nearby search, your location
+            coordinates are sent to Sachet and its external
+            geographic data provider.
+        </p>
+
+        <p>
+            Manual location searches open Google Maps.
+            Verify service availability and contact information
+            before relying on the results.
+        </p>
+
+        <p>
+            Calling a service does not automatically share
+            your location. Emergency alerts and live location
+            sharing are under development.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{{% block extra_js %}
+
+<script src="{% static 'js/nearby.js' %}?v=2"
+        defer>
+</script>
+
+{% endblock %}

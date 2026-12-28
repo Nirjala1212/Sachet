@@ -1,0 +1,742 @@
+/* =========================================
+   SACHET - NEARBY EMERGENCY SERVICES
+========================================= */
+
+.nearby-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+
+/* PAGE HEADING */
+
+.nearby-heading {
+    margin-bottom: 28px;
+}
+
+.nearby-eyebrow {
+    display: block;
+    color: #7c3aed;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.nearby-heading h1 {
+    font-size: 32px;
+    color: #18181b;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.nearby-heading p {
+    font-size: 14px;
+    color: #71717a;
+}
+
+
+/* LOCATION PANEL */
+
+.location-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 24px;
+    margin-bottom: 25px;
+
+    background: #faf5ff;
+    border: 1px solid #e9d5ff;
+    border-radius: 15px;
+}
+
+.location-panel h3 {
+    font-size: 17px;
+    color: #5b21b6;
+    margin-bottom: 6px;
+}
+
+.location-panel p {
+    font-size: 13px;
+    color: #71717a;
+}
+
+.location-button {
+    padding: 13px 22px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.location-button:hover {
+    background: #6d28d9;
+}
+
+.location-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+
+/* SEARCH PANEL */
+
+.nearby-search-panel {
+    background: white;
+    border: 1px solid #eee7ef;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.nearby-search {
+    display: flex;
+    gap: 12px;
+}
+
+.nearby-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: #faf8fc;
+    border: 1px solid #ddd6e5;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.nearby-search input:focus {
+    border-color: #7c3aed;
+    outline: 2px solid #ddd6fe;
+}
+
+.search-button {
+    padding: 14px 25px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-button:hover {
+    background: #6d28d9;
+}
+
+
+/* CATEGORY FILTERS */
+
+.service-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.filter-button {
+    padding: 9px 16px;
+    border: 1px solid #eee7ef;
+    border-radius: 25px;
+    background: #ffffff;
+    color: #52525b;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.filter-button:hover {
+    background: #faf5ff;
+    color: #7c3aed;
+}
+
+.filter-button.active {
+    background: #ede9fe;
+    color: #6d28d9;
+    border-color: #c4b5fd;
+    font-weight: 600;
+}
+
+
+/* SEARCH RESULTS */
+
+.results-heading {
+    margin-bottom: 20px;
+}
+
+.results-heading h2 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.results-heading p {
+    color: #71717a;
+    font-size: 13px;
+}
+
+.nearby-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* EMPTY SEARCH STATE */
+
+.nearby-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 25px;
+    background: white;
+    border: 1px dashed #c4b5fd;
+    border-radius: 16px;
+}
+
+.empty-location-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    background: #ede9fe;
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.nearby-empty h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.nearby-empty p {
+    font-size: 14px;
+    color: #71717a;
+}
+
+
+/* SAFETY INFORMATION */
+
+.nearby-safety-note {
+    padding: 22px;
+    margin-top: 28px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+}
+
+.nearby-safety-note h3 {
+    font-size: 15px;
+    color: #92400e;
+    margin-bottom: 8px;
+}
+
+.nearby-safety-note p {
+    color: #78716c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+    .nearby-heading h1 {
+        font-size: 26px;
+    }
+
+    .nearby-search-panel {
+        padding: 18px;
+    }
+
+    .nearby-search {
+        flex-direction: column;
+    }
+
+    .location-button,
+    .search-button {
+        width: 100%;
+    }
+
+    .nearby-results {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================
+   SACHET - NEARBY EMERGENCY SERVICES
+========================================= */
+
+.nearby-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+
+/* PAGE HEADING */
+
+.nearby-heading {
+    margin-bottom: 28px;
+}
+
+.nearby-eyebrow {
+    display: block;
+    color: #7c3aed;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.nearby-heading h1 {
+    font-size: 32px;
+    color: #18181b;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.nearby-heading p {
+    font-size: 14px;
+    color: #71717a;
+}
+
+
+/* LOCATION PANEL */
+
+.location-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 24px;
+    margin-bottom: 25px;
+
+    background: #faf5ff;
+    border: 1px solid #e9d5ff;
+    border-radius: 15px;
+}
+
+.location-panel h3 {
+    font-size: 17px;
+    color: #5b21b6;
+    margin-bottom: 6px;
+}
+
+.location-panel p {
+    font-size: 13px;
+    color: #71717a;
+}
+
+.location-button {
+    padding: 13px 22px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.location-button:hover {
+    background: #6d28d9;
+}
+
+.location-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+
+/* SEARCH PANEL */
+
+.nearby-search-panel {
+    background: white;
+    border: 1px solid #eee7ef;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.nearby-search {
+    display: flex;
+    gap: 12px;
+}
+
+.nearby-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: #faf8fc;
+    border: 1px solid #ddd6e5;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.nearby-search input:focus {
+    border-color: #7c3aed;
+    outline: 2px solid #ddd6fe;
+}
+
+.search-button {
+    padding: 14px 25px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-button:hover {
+    background: #6d28d9;
+}
+
+
+/* CATEGORY FILTERS */
+
+.service-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.filter-button {
+    padding: 9px 16px;
+    border: 1px solid #eee7ef;
+    border-radius: 25px;
+    background: #ffffff;
+    color: #52525b;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.filter-button:hover {
+    background: #faf5ff;
+    color: #7c3aed;
+}
+
+.filter-button.active {
+    background: #ede9fe;
+    color: #6d28d9;
+    border-color: #c4b5fd;
+    font-weight: 600;
+}
+
+
+/* SEARCH RESULTS */
+
+.results-heading {
+    margin-bottom: 20px;
+}
+
+.results-heading h2 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.results-heading p {
+    color: #71717a;
+    font-size: 13px;
+}
+
+.nearby-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* EMPTY SEARCH STATE */
+
+.nearby-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 25px;
+    background: white;
+    border: 1px dashed #c4b5fd;
+    border-radius: 16px;
+}
+
+.empty-location-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    background: #ede9fe;
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.nearby-empty h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.nearby-empty p {
+    font-size: 14px;
+    color: #71717a;
+}
+
+
+/* SAFETY INFORMATION */
+
+.nearby-safety-note {
+    padding: 22px;
+    margin-top: 28px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+}
+
+.nearby-safety-note h3 {
+    font-size: 15px;
+    color: #92400e;
+    margin-bottom: 8px;
+}
+
+.nearby-safety-note p {
+    color: #78716c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+    .nearby-heading h1 {
+        font-size: 26px;
+    }
+
+    .nearby-search-panel {
+        padding: 18px;
+    }
+
+    .nearby-search {
+        flex-direction: column;
+    }
+
+    .location-button,
+    .search-button {
+        width: 100%;
+    }
+
+    .nearby-results {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================
+   EMERGENCY SERVICE RESULT CARDS
+========================================= */
+
+.service-card {
+    min-width: 0;
+    padding: 24px;
+
+    background: #ffffff;
+
+    border: 1px solid #eee7ef;
+    border-radius: 16px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.service-card:hover {
+    border-color: #c4b5fd;
+}
+
+.service-category {
+    display: inline-block;
+
+    padding: 5px 12px;
+    margin-bottom: 12px;
+
+    background: #ede9fe;
+    color: #6d28d9;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+
+    color: #18181b;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.service-distance {
+    margin-bottom: 15px;
+
+    color: #15803d;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.service-information {
+    margin-bottom: 10px;
+
+    color: #71717a;
+
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SERVICE ACTION BUTTONS
+========================================= */
+
+.service-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 22px;
+    padding-top: 18px;
+
+    border-top: 1px solid #eee7ef;
+}
+
+.service-actions a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 16px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.service-call {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.service-call:hover {
+    background: #bbf7d0;
+}
+
+.service-website {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.service-website:hover {
+    background: #ddd6fe;
+}
+
+.service-directions {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.service-directions:hover {
+    background: #bfdbfe;
+}
+
+.search-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .service-card {
+        padding: 18px;
+    }
+
+    .service-actions a {
+        flex: 1;
+    }
+
+}
+/* Google Maps fallback */
+
+.maps-fallback {
+    background: #ffffff;
+    border: 1px solid #eee7ef;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.maps-fallback h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.maps-fallback p {
+    color: #71717a;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.maps-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hospital-map-button,
+.police-map-button {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hospital-map-button {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.hospital-map-button:hover {
+    background: #bbf7d0;
+}
+
+.police-map-button {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.police-map-button:hover {
+    background: #bfdbfe;
+}
+
+@media (max-width: 600px) {
+    .maps-buttons {
+        flex-direction: column;
+    }
+}
